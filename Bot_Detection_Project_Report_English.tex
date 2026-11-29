@@ -1,0 +1,446 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{setspace}
+
+% ---------- Style ----------
+\definecolor{navy}{HTML}{17365D}
+\definecolor{bluegray}{HTML}{52677D}
+\definecolor{lightblue}{HTML}{EAF0F6}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    urlcolor=bluegray,
+    citecolor=navy,
+    pdftitle={Autonomous Detection of Bots on Social Networks},
+    pdfauthor={Marwa Mahouni, Abdelraouf Chami, Amane Aouali}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bluegray}{BOT DETECTION ON SOCIAL NETWORKS}}
+\fancyhead[R]{\small\textcolor{bluegray}{Project Report}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{bluegray}}{\thesubsection}{0.7em}{}
+
+% ---------- Project information ----------
+\newcommand{\University}{University of M'Hamed Bougara of Boumerdes}
+\newcommand{\Department}{Department of Computer Science}
+\newcommand{\Supervisor}{Mr. Sid Ahmed Boudaoud}
+\newcommand{\AcademicYear}{2026--2027}
+\newcommand{\ProjectTitle}{Autonomous Detection of Bots on Social Networks}
+
+\begin{document}
+
+% =========================================================
+% COVER PAGE
+% =========================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.7cm}
+
+    {\Large\bfseries UNIVERSITY OF M'HAMED BOUGARA OF BOUMERDES\par}
+    \vspace{0.25cm}
+    {\large Department of Computer Science\par}
+
+    \vspace{1.0cm}
+    \rule{\textwidth}{1.2pt}
+
+    \vspace{0.7cm}
+    {\Large\bfseries PROJECT REPORT\par}
+    \vspace{0.8cm}
+
+    {\Huge\bfseries\color{navy}\ProjectTitle\par}
+
+    \vspace{0.7cm}
+    {\large\itshape A study of machine-learning and temporal-analysis
+    approaches for identifying automated accounts\par}
+
+    \vspace{0.8cm}
+    \rule{\textwidth}{1.2pt}
+
+    \vspace{1.3cm}
+    {\large\bfseries Prepared by\par}
+    \vspace{0.45cm}
+
+    \begin{tabular}{c}
+        \Large Marwa Mahouni\\[0.2cm]
+        \Large Abdelraouf Chami\\[0.2cm]
+        \Large Amane Aouali
+    \end{tabular}
+
+    \vspace{1.2cm}
+    {\large\bfseries Supervised by\par}
+    \vspace{0.3cm}
+    {\Large \Supervisor\par}
+
+    \vfill
+    {\large Academic Year \AcademicYear\par}
+    \vspace*{0.5cm}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% =========================================================
+% ABSTRACT
+% =========================================================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+Social networks have become important platforms for communication and
+information sharing. However, some accounts are automated and may
+influence online activity through repeated or scheduled actions. Detecting
+these accounts is therefore an important data-analysis task.
+
+This project focuses on the study and development of an approach for
+automatically detecting bots on social networks. The proposed workflow
+covers dataset preparation, feature analysis, machine-learning
+classification and temporal-behaviour analysis. The methods considered
+in the project include Naive Bayes, Recurrent Neural Networks (RNNs)
+and Logistic Regression.
+
+The final evaluation, dataset description and measured performance
+must be completed using the experiments actually carried out by the team.
+
+\textbf{Keywords:} social networks, bot detection, machine learning,
+Naive Bayes, recurrent neural networks, Logistic Regression,
+temporal analysis.
+
+% =========================================================
+% CONTENTS
+% =========================================================
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% =========================================================
+\section{General Introduction}
+
+\subsection{Background}
+Social networks allow people and organizations to communicate, publish
+content and interact with large communities. Alongside human users,
+these platforms may contain automated accounts, commonly known as bots.
+Such accounts can perform actions automatically, for example publishing
+messages or interacting with other accounts.
+
+The identification of automated accounts is useful for understanding
+online activity and assessing the reliability of social-network data.
+However, distinguishing bots from human users is challenging because
+their observable behaviours may sometimes be similar.
+
+\subsection{Problem Statement}
+The main problem addressed in this project is:
+
+\begin{quote}
+How can machine-learning techniques and temporal-behaviour analysis
+be used to identify automated accounts on social networks?
+\end{quote}
+
+\subsection{Project Objectives}
+The main objectives are:
+\begin{itemize}[leftmargin=1.2cm]
+    \item understand the characteristics of automated social-network accounts;
+    \item prepare and analyse the available dataset;
+    \item identify useful account and activity features;
+    \item study and apply classification methods;
+    \item examine temporal patterns in account activity;
+    \item evaluate the implemented methods using appropriate metrics;
+    \item integrate the developed components into a coherent solution,
+    if implemented.
+\end{itemize}
+
+\subsection{Report Structure}
+This report introduces the project and its background, explains the
+data and methodology, describes the system design and implementation,
+and presents the evaluation and conclusions.
+
+% =========================================================
+\section{Project Overview and Background}
+
+\subsection{Definition of a Social-Network Bot}
+A social-network bot is an account whose actions are partly or fully
+automated by software. Automation may be used for legitimate purposes,
+such as providing notifications or customer support. Therefore, an
+automated account is not necessarily harmful.
+
+\subsection{Human Accounts and Automated Accounts}
+Potential indicators used to study account behaviour include:
+\begin{itemize}[leftmargin=1.2cm]
+    \item profile-related information;
+    \item message and publication characteristics;
+    \item frequency and timing of activity;
+    \item interaction patterns;
+    \item regularity and repetition of actions over time.
+\end{itemize}
+
+No single indicator is always sufficient. A detection approach may
+combine several features to make a more informed classification.
+
+\subsection{Machine-Learning Task}
+In supervised classification, a model learns from labelled examples.
+Each example is represented by a set of features and an associated
+class label. After training, the model can predict a class for new
+observations. In this project, the target classes and their exact
+definitions should match those provided by the selected dataset.
+
+% =========================================================
+\section{Data and Methodology}
+
+\subsection{Dataset Description}
+The experiments use the following dataset:
+
+\begin{table}[H]
+\centering
+\caption{Dataset information}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{5cm}X}
+\toprule
+Item & Description \\
+\midrule
+Dataset name & \textit{[Enter the exact dataset name]} \\
+Source & \textit{[Enter the source or URL]} \\
+Number of records & \textit{[Enter the number]} \\
+Number of features & \textit{[Enter the number]} \\
+Class labels & \textit{[Enter the labels used]} \\
+File format & \textit{[CSV, JSON, or other]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Data Preparation}
+Data preparation is an important stage because the quality and format
+of the input data affect the learning process. The team should report
+only the operations that were actually performed. These may include:
+\begin{itemize}[leftmargin=1.2cm]
+    \item inspecting the dataset and understanding its columns;
+    \item handling missing or duplicated values;
+    \item encoding categorical features when required;
+    \item scaling numerical features when required by the model;
+    \item separating the data into training and testing sets.
+\end{itemize}
+
+\subsection{Feature Analysis}
+Features describe the properties or behaviour of each account. The
+features retained for the experiments should be listed and explained
+here. For each feature, indicate its meaning, data type and reason
+for inclusion where known.
+
+\subsection{Overall Workflow}
+The general workflow of the project can be summarised as follows:
+\begin{enumerate}[leftmargin=1.2cm]
+    \item load the selected dataset;
+    \item inspect and preprocess the data;
+    \item prepare the features required by each method;
+    \item train the selected classification models;
+    \item evaluate and compare their predictions;
+    \item integrate the components and display results, if this
+    functionality has been implemented.
+\end{enumerate}
+
+% =========================================================
+\section{Methods Used}
+
+\subsection{Naive Bayes}
+Naive Bayes is a probabilistic classification method based on Bayes'
+theorem. It estimates the probability of a class given the observed
+features. The method uses a simplifying conditional-independence
+assumption between features.
+
+In this project, describe the selected Naive Bayes variant, the input
+features, the training procedure and the way predictions are produced.
+
+\subsection{Recurrent Neural Networks}
+Recurrent Neural Networks (RNNs) are neural-network models designed
+to process sequential data. They maintain information from previous
+steps in a sequence, which can make them useful for analysing
+time-dependent activity.
+
+For this project, specify how activity sequences are constructed,
+which inputs are provided to the network, and the architecture and
+training settings actually used.
+
+\subsection{Temporal Analysis}
+Temporal analysis examines how account activity changes over time.
+Possible measurements include activity frequency, time intervals
+between actions and regularity of activity. The report should identify
+the exact temporal indicators calculated by the implementation.
+
+\subsection{Logistic Regression}
+Logistic Regression is a supervised classification method that
+estimates the probability of an observation belonging to a class.
+It can provide a baseline or comparison model for the bot-detection
+task. The selected features, training configuration and decision
+threshold should be documented.
+
+% =========================================================
+\section{System Design and Implementation}
+
+\subsection{System Architecture}
+Describe the actual architecture of the developed system in this
+section. The diagram below is a placeholder: replace it with the
+architecture produced by the team.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][4cm][c]{0.88\textwidth}{\centering
+Insert the actual system architecture diagram here}}
+\caption{General architecture of the proposed system}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Development Environment}
+Complete the following table with the tools and versions actually
+used by the team.
+
+\begin{table}[H]
+\centering
+\caption{Development environment}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{5cm}X}
+\toprule
+Tool or technology & Purpose / version \\
+\midrule
+Programming language & \textit{[To be completed]} \\
+Development environment & \textit{[To be completed]} \\
+Libraries and frameworks & \textit{[To be completed]} \\
+Version control & Git and GitHub, if used \\
+User interface & \textit{[To be completed, if implemented]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Data Preparation Component}
+Describe the code responsible for loading, cleaning and preparing
+the dataset. Include the main scripts, functions and relevant
+screenshots, where available.
+
+\subsection{Bot-Detection Component}
+Explain how the classification methods are applied to the prepared
+data. Describe the inputs, outputs and responsibilities of each
+implemented model.
+
+\subsection{Application and Integration}
+If an application or interface has been developed, explain how a
+user provides data, starts an analysis and views the resulting
+predictions. Include screenshots of the actual application.
+If this component has not yet been implemented, state that clearly.
+
+\subsection{Project Repository}
+The source code and project documents are organised in a GitHub
+repository. Describe the real directory structure and the purpose
+of each folder based on its current contents. Do not list folders
+or functions that are not present in the repository.
+
+% =========================================================
+\section{Experiments and Evaluation}
+
+\subsection{Experimental Setup}
+Specify the dataset split, model parameters, software environment
+and experimental conditions. Include the random seed, if one was
+used, to help make the experiments reproducible.
+
+\subsection{Evaluation Metrics}
+The following metrics may be used when appropriate:
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Accuracy:} the proportion of all predictions that are correct.
+    \item \textbf{Precision:} the proportion of predicted positive cases
+    that are truly positive.
+    \item \textbf{Recall:} the proportion of actual positive cases
+    correctly identified.
+    \item \textbf{F1-score:} the harmonic mean of precision and recall.
+\end{itemize}
+
+The positive class must be clearly specified when reporting these metrics.
+
+\subsection{Results}
+Enter the measured results from the completed experiments. Do not
+leave estimated or invented values in the final submitted report.
+
+\begin{table}[H]
+\centering
+\caption{Performance comparison of the evaluated models}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} &
+\textbf{Recall} & \textbf{F1-score} \\
+\midrule
+Naive Bayes & -- & -- & -- & -- \\
+RNN & -- & -- & -- & -- \\
+Logistic Regression & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+Discuss the results obtained from the experiments. Compare the
+models using the selected metrics, identify possible sources of
+error and explain the limitations of the dataset and methodology.
+Any conclusion in this section should be supported by the measured
+results.
+
+% =========================================================
+\section{Conclusion and Future Work}
+
+\subsection{Conclusion}
+This project investigates the detection of automated accounts on
+social networks using data preparation, machine-learning
+classification and temporal-behaviour analysis. The final version
+of this section should summarise the components actually completed,
+the main experimental findings and the limitations encountered.
+
+\subsection{Future Work}
+Possible directions for further work include:
+\begin{itemize}[leftmargin=1.2cm]
+    \item evaluating the approach on additional datasets;
+    \item studying further behavioural and temporal features;
+    \item testing other classification methods;
+    \item improving the model evaluation and error analysis;
+    \item extending the application and its result visualisation.
+\end{itemize}
+
+% =========================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[leftmargin=1.2cm]
+    \item C. M. Bishop, \textit{Pattern Recognition and Machine Learning},
+    Springer, 2006.
+    \item I. Goodfellow, Y. Bengio and A. Courville,
+    \textit{Deep Learning}, MIT Press, 2016.
+    \item GitHub Documentation, \url{https://docs.github.com/}.
+    \item Add the exact dataset documentation and all papers or sources
+    used by the team.
+\end{enumerate}
+
+% =========================================================
+\appendix
+\section{Additional Material}
+Add supplementary screenshots, code extracts, detailed tables or
+other technical material that supports the report.
+
+\end{document}
