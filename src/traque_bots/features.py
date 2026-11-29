@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 
-BASE_COLUMNS = {"account_id", "timestamp", "text"}
+BASE_COLUMNS = {"account_id", "timestamp", "text."}
 TARGET_COLUMNS = {"is_spam", "is_fake", "is_bot", "moderation_label"}
 
 
