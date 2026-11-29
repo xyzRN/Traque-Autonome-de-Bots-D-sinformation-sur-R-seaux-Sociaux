@@ -6,7 +6,7 @@ import random
 
 import pandas as pd
 
-
+#Dataset generation for testing bot and misinformation detection.
 SPAM_TEXTS = [
     "Gagnez un cadeau maintenant cliquez ici",
     "Offre exclusive cliquez pour recevoir votre prix",
