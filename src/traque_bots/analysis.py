@@ -1,4 +1,4 @@
-"""Evaluation partagee pour la demonstration console et l'interface web."""
+"""Evaluation par partagee pour la demonstration console et l'interface web."""
 
 from __future__ import annotations
 
