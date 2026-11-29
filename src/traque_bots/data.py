@@ -10,7 +10,7 @@ import pandas as pd
 SPAM_TEXTS = [
     "Gagnez un cadeau maintenant cliquez ici",
     "Offre exclusive cliquez pour recevoir votre prix",
-    "Rejoignez notre offre gratuite aujourd'hui",
+    "Rejoignez notre offre gratuite aujourd'hui!",
 ]
 FAKE_TEXTS = [
     "Un rapport choc affirme que cette nouvelle est prouvee",
