@@ -12,7 +12,7 @@ def main() -> None:
     summary = result["summary"]
     predictions = pd.DataFrame(result["predictions"])
 
-    print("Demo hors ligne - donnees synthetiques uniquement")
+    print("Demo hors ligne - donnees synthetiques uniquement.")
     print("Comptes d'entrainement: {0}".format(summary["train_accounts"]))
     print("Comptes de test independants: {0}".format(summary["evaluated_accounts"]))
     print("Exactitude indicative du triage: {0:.1%}".format(summary["accuracy"]))
